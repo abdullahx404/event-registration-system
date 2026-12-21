@@ -5,9 +5,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * Manages all conference sessions and delegates seat reservation to each Session.
- */
 public class SessionManager {
 
     private final Map<String, Session> sessions = new ConcurrentHashMap<>();
@@ -21,11 +18,15 @@ public class SessionManager {
     }
 
     public boolean tryReserveSeat(String sessionId) {
-        return false; // Not yet implemented (TDD RED)
+        Session session = sessions.get(sessionId);
+        return session != null && session.tryReserveSeat();
     }
 
     public void releaseSeat(String sessionId) {
-        // Not yet implemented (TDD RED)
+        Session session = sessions.get(sessionId);
+        if (session != null) {
+            session.releaseSeat();
+        }
     }
 
     public Collection<Session> getAllSessions() {

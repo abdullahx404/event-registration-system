@@ -1,14 +1,13 @@
 package edu.university.eventreg.session;
 
-/**
- * Represents a conference session with a fixed seat capacity.
- * TDD RED phase: methods are intentionally minimal/unimplemented so tests fail first.
- */
+import java.util.concurrent.Semaphore;
+
 public class Session {
 
     private final String id;
     private final String title;
     private final int capacity;
+    private final Semaphore availableSeats;
 
     public Session(String id, String title, int capacity) {
         if (capacity <= 0) {
@@ -17,6 +16,7 @@ public class Session {
         this.id = id;
         this.title = title;
         this.capacity = capacity;
+        this.availableSeats = new Semaphore(capacity, true);
     }
 
     public String getId() {
@@ -32,18 +32,18 @@ public class Session {
     }
 
     public boolean tryReserveSeat() {
-        return false; // Not yet implemented (TDD RED)
+        return availableSeats.tryAcquire();
     }
 
     public void releaseSeat() {
-        // Not yet implemented (TDD RED)
+        availableSeats.release();
     }
 
     public int getAvailableSeats() {
-        return capacity;
+        return availableSeats.availablePermits();
     }
 
     public int getEnrolledCount() {
-        return 0;
+        return capacity - availableSeats.availablePermits();
     }
 }
