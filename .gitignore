@@ -1,24 +1,13 @@
-# Maven build artifacts
+# Maven build output
 target/
-pom.xml.tag
-pom.xml.releaseBackup
-pom.xml.versionsBackup
-pom.xml.next
-release.properties
-dependency-reduced-pom.xml
 
-# IDE & editor files
+# IDE and editor files
 .vscode/
 .idea/
 *.iml
-*.classpath
-*.project
-.settings/
 
-# OS & temporary Office files
+# OS and temporary office files
 .DS_Store
 Thumbs.db
 ~$*
 *.docx
-*.pdf
-*.log

@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
@@ -10,35 +11,34 @@
         <version>1.0.0</version>
     </parent>
 
+    <!-- Module 3: Coordinates concurrent participant registrations -->
     <artifactId>participant-registration</artifactId>
-    <name>Participant Registration Module</name>
-    <description>Asynchronous producer-consumer registration workflow and CLI demonstration.</description>
 
+    <!-- Depends on the other two modules via clean public APIs -->
     <dependencies>
         <dependency>
             <groupId>edu.university.eventreg</groupId>
             <artifactId>session-management</artifactId>
+            <version>${project.version}</version>
         </dependency>
         <dependency>
             <groupId>edu.university.eventreg</groupId>
             <artifactId>registration-records</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter</artifactId>
+            <version>${project.version}</version>
         </dependency>
     </dependencies>
 
     <build>
         <plugins>
+            <!-- Sets Main as the default class when inspecting/running the JAR -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
+                <version>3.4.2</version>
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>edu.university.eventreg.registration.EventRegistrationApp</mainClass>
-                            <addClasspath>true</addClasspath>
+                            <mainClass>edu.university.eventreg.registration.Main</mainClass>
                         </manifest>
                     </archive>
                 </configuration>
